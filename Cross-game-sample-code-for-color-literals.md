@@ -1,0 +1,49 @@
+This is an example of how to do colored chat messages 
+
+```sourcepawn
+#pragma semicolon 1
+#include <sourcemod>
+
+#pragma newdecls required
+#include <stocksoup/color_literals>
+
+public void OnPluginStart() {
+	RegAdminCmd("sm_printcolormessage", PrintColoredMessage, ADMFLAG_ROOT);
+	
+	LoadTranslations("common.phrases");
+	
+	char yellowText[96] = CSGO_COLOR_ORANGE ... "%t" ... COLOR_DEFAULT;
+	
+	if (GetEngineVersion() != Engine_CSGO) {
+		MapCSGOColorTextToRGB(yellowText, yellowText, sizeof(yellowText));
+	}
+	
+	PrintColoredChatAll(yellowText, "No matching client");
+}
+
+public Action PrintColoredMessage(int client, int argc) {
+	// set up some text using the more limited color palette
+	char ctext[] = "This is a " ... CSGO_COLOR_YELLOW ... "color text" ... COLOR_DEFAULT
+			... ".  This was done using the " ... CSGO_COLOR_LIME ... "stocksoup library"
+			... COLOR_DEFAULT ... ".  This is an " ... CSGO_COLOR_ORANGE ... "orange"
+			... COLOR_DEFAULT ... ", and this is " ... CSGO_COLOR_BLUEGRAY
+			... "gray" ... COLOR_DEFAULT ... ".  "
+			... COLOR_TEAM ... "This is team-colored." ... COLOR_DEFAULT;
+	
+	char buffer[256];
+	if (!client) {
+		// called from server console, remove all colorization before dumping to server output
+		StripColorChars(ctext, buffer, sizeof(buffer), false);
+		PrintToServer("%s", buffer);
+	} else {
+		if (GetEngineVersion() != Engine_CSGO) {
+			// non-CS:GO games use RGB colors, so map it accordingly
+			MapCSGOColorTextToRGB(ctext, buffer, sizeof(buffer));
+			PrintColoredChat(client, "%s", buffer);
+		} else {
+			PrintColoredChat(client, "%s", ctext);
+		}
+	}
+	return Plugin_Handled;
+}
+```
