@@ -1,4 +1,6 @@
-This is an example of how to do colored chat messages 
+## Cross-game Color Literals
+
+This is an example of how to do colored chat messages that work across CS:GO and Source "2009" games (Team Fortress 2, Counter-Strike: Source, Half-Life 2: Deathmatch, Day of Defeat: Source).
 
 ```sourcepawn
 #pragma semicolon 1
