@@ -85,3 +85,12 @@ void OnTranslationPair(const char[] key, const char[] value) {
     }
 }
 ```
+
+## Enumerating entities attached to a given one
+
+```
+int entity; // this is expected to contain a valid entity
+for (int i = GetMoveChild(entity); IsValidEntity(i); (i = GetMovePeer(i))) {
+    // 'i' contains an entity that is attached to 'entity'
+}
+```
