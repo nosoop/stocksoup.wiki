@@ -88,6 +88,8 @@ void OnTranslationPair(const char[] key, const char[] value) {
 
 ## Enumerating entities attached to a given one
 
+Entities sharing the same parent act in a singly linked-list manner; one of them is the first child entity, and each child entity points to the next one up to the last.
+
 ```sourcepawn
 int entity; // this is expected to contain a valid entity
 for (int i = GetMoveChild(entity); IsValidEntity(i); (i = GetMovePeer(i))) {
